@@ -1,0 +1,8 @@
+{
+  "_instructions": "預設 local＝本地生日／趣味運勢。想試免費 Deckaura API：把 provider 改成 deckaura、endpoint 改成 https://horoscope.deckaura.com/api/daily/{sign}。其他正規化 API：provider=http、endpoint 填 URL（可用 {sign} {date} {profile} {birthday} 佔位符），回應需有 level/line/good/bad/color/direction（可選 luckyNumber）。遠端失敗會自動回落本地；不要把私密 key 放公開檔。",
+  "provider": "local",
+  "endpoint": "",
+  "format": "standard",
+  "headers": {},
+  "timeoutMs": 8000
+}

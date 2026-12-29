@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "任務清單",
+  "short_name": "任務清單",
+  "description": "給兩個人一起用的公會委託欄：睇天氣運勢、張貼委託、AI 續寫、地圖釘選出沒地點、蓋章達成。",
+  "lang": "zh-HK",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9dfca",
+  "theme_color": "#e9dfca",
+  "categories": ["lifestyle", "social", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "張貼新委託",
+      "short_name": "張貼委託",
+      "description": "直接打開新委託表單",
+      "url": "./?action=new",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>任務清單</title>
+  <meta name="description" content="任務清單是一個給兩個人一起用的公會委託欄：把想做的事寫成委託，在地圖上標記出沒地點，再一齊出發、一齊達成。">
+  <meta name="theme-color" content="#e9dfca">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="任務清單">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#appMain">跳至主要內容</a>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-crest" viewBox="0 0 48 48">
+      <path d="M24 3.2 41.5 9.4v13.4c0 9.8-7.1 17-17.5 21.9C13.6 39.8 6.5 32.6 6.5 22.8V9.4L24 3.2Z" fill="#2f4a44" stroke="#c9a66f" stroke-width="2"/>
+      <path d="M24 3.2 41.5 9.4v13.4c0 9.8-7.1 17-17.5 21.9V3.2Z" fill="#1d302c" opacity=".45"/>
+      <path d="M24 11.2 27.7 20.3 36.8 24l-9.1 3.7L24 36.8l-3.7-9.1L11.2 24l9.1-3.7L24 11.2Z" fill="#f1e3c4"/>
+      <path d="M24 11.2 27.7 20.3 36.8 24 24 24Z" fill="#c49a5c"/>
+      <path d="M24 10.5v3M24 34.5v3M10.5 24h3M34.5 24h3" stroke="#d8bd92" stroke-width="1.2" opacity=".7"/>
+      <circle cx="24" cy="24" r="2.9" fill="#b0472f" stroke="#f4e8d0" stroke-width=".8"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M8.5 6h11M8.5 12h11M8.5 18h11"/>
+      <path d="M4.2 6h.01M4.2 12h.01M4.2 18h.01" stroke-width="2.8"/>
+    </symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24">
+      <path d="M9 4 3.6 6v14L9 18l6 2 5.4-2V4L15 6 9 4Z"/>
+      <path d="M9 4v14M15 6v14"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.7"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.5 2"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.2 4.2L19 6.8"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m5 9 7 7 7-7"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M4 20h4.2L19.5 8.7a2.2 2.2 0 0 0 0-3.1l-1.1-1.1a2.2 2.2 0 0 0-3.1 0L4 15.8V20Z"/>
+      <path d="m13.8 6.1 4.1 4.1"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4.5h6V7M7 7l1 13h8l1-13M10 11v5M14 11v5"/>
+    </symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24">
+      <path d="M8 5 3 10l5 5"/>
+      <path d="M3 10h10a6 6 0 0 1 6 6v1"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9L12 2.8Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m15.6 8.4-2 5.2-5.2 2 2-5.2 5.2-2Z"/>
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-bowl" viewBox="0 0 24 24">
+      <path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/>
+      <path d="M8.2 7.5c0-1.7 1.4-1.8 1.4-3.5M12.4 7.5c0-1.7 1.4-1.8 1.4-3.5M16.2 7.5c0-1.7 1.4-1.8 1.4-3.5"/>
+    </symbol>
+    <symbol id="icon-footsteps" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="7.6" cy="7.8" rx="2.4" ry="3.7" transform="rotate(-14 7.6 7.8)"/>
+        <ellipse cx="8.8" cy="14.3" rx="1.9" ry="2.4" transform="rotate(-9 8.8 14.3)"/>
+        <ellipse cx="16.4" cy="13.2" rx="2.4" ry="3.7" transform="rotate(14 16.4 13.2)"/>
+        <ellipse cx="15.1" cy="19.6" rx="1.9" ry="2.4" transform="rotate(9 15.1 19.6)"/>
+      </g>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="M11 2.8 13.1 8.9 19.2 11 13.1 13.1 11 19.2 8.9 13.1 2.8 11 8.9 8.9Z" fill="currentColor" stroke="none"/>
+      <path d="M18.2 14.5 19.2 17.3 22 18.3 19.2 19.3 18.2 22.1 17.2 19.3 14.4 18.3 17.2 17.3Z" fill="currentColor" stroke="none" opacity=".85"/>
+    </symbol>
+    <symbol id="icon-mountain" viewBox="0 0 24 24">
+      <path d="M2.5 19.5 9.2 7.6l3.4 5.6 2.4-3.3 6.5 9.6H2.5Z"/>
+      <path d="m9.2 7.6-2 3.5 2-.9 1.6 1.2 1.7.9"/>
+      <path d="M15 9.9 13.4 12l1.5-.5 1.3.9 1.4.5"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.4 5.8a5 5 0 0 0-7.1 0L12 7.1l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.1a5 5 0 0 0 0-7.1Z"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5.2"/>
+      <path d="M12 2.4v2.5M12 19.1v2.5M2.4 12h2.5M19.1 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8" stroke-width="2.3"/>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>
+    </symbol>
+    <symbol id="icon-smartphone" viewBox="0 0 24 24">
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/>
+      <path d="M10.5 18.5h3"/>
+    </symbol>
+    <symbol id="icon-locate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7"/>
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8"/>
+      <path d="m16 16 4.6 4.6"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5M12 7.8h.01" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path d="M20 12H4M10 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M5 21V4M5 5h11l-2 3.5 2 3.5H5"/>
+    </symbol>
+    <symbol id="icon-sound-on" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4Z"/>
+      <path d="M15.5 8.6a5 5 0 0 1 0 6.8M18 6.2a8.3 8.3 0 0 1 0 11.6"/>
+    </symbol>
+    <symbol id="icon-sound-off" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4Z"/>
+      <path d="m16 9.5 5 5M21 9.5l-5 5"/>
+    </symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24">
+      <path d="M12.4 2.6c.3 3-1.9 4.5-3.2 6.4-1 1.5-1.4 3-1.4 3s-1.2-1-1.4-2.7C4.8 11.5 4 13.8 4 16c0 3.4 3.1 5.7 8 5.7s8-2.3 8-5.7c0-4.7-3.9-8.2-7.6-13.4Z" fill="currentColor" stroke="none"/>
+      <path d="M12 21c-2 0-3.6-1.2-3.6-3.1 0-1.5 1-2.6 2-3.6.9-.9 1.5-1.7 1.7-2.8 1.5 1.5 3.5 3.4 3.5 6.2 0 1.9-1.5 3.3-3.6 3.3Z" fill="#f6d37b" stroke="none" opacity=".85"/>
+    </symbol>
+    <symbol id="icon-grip" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/>
+        <circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>
+        <circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="icon-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.2l1.45 2.95 3.25.47-2.35 2.29.55 3.24L12 14.62l-2.9 1.53.55-3.24-2.35-2.29 3.25-.47L12 7.2Z" fill="currentColor" stroke="none" opacity=".7"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M19.6 14.2A8.4 8.4 0 0 1 9.8 4.4a8.4 8.4 0 1 0 9.8 9.8Z"/>
+    </symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24">
+      <path d="M7 18.5h10.3a3.7 3.7 0 0 0 .5-7.4A5.6 5.6 0 0 0 7 9.9 4.3 4.3 0 0 0 7 18.5Z"/>
+    </symbol>
+    <symbol id="icon-rain" viewBox="0 0 24 24">
+      <path d="M7 14.8h10.3a3.7 3.7 0 0 0 .5-7.4A5.6 5.6 0 0 0 7 6.2 4.3 4.3 0 0 0 7 14.8Z"/>
+      <path d="m8.5 18-1 2.3M12.5 18l-1 2.3M16.5 18l-1 2.3"/>
+    </symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24">
+      <path d="M7 13.8h10.3a3.7 3.7 0 0 0 .5-7.4A5.6 5.6 0 0 0 7 5.2 4.3 4.3 0 0 0 7 13.8Z"/>
+      <path d="M8 17.5h.01M12 17.8h.01M16 17.5h.01M10 20.5h.01M14 20.5h.01" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="icon-storm" viewBox="0 0 24 24">
+      <path d="M7 12.8h10.3a3.7 3.7 0 0 0 .5-7.4A5.6 5.6 0 0 0 7 4.2 4.3 4.3 0 0 0 7 12.8Z"/>
+      <path d="m12.7 13.5-2.4 4.2h2.9L11 21.5"/>
+    </symbol>
+  </svg>
+
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-decor__mountains" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <path d="M0 390 150 250 280 310 430 160 545 285 700 100 830 275 1000 190 1125 320 1285 210 1440 350v70H0Z"/>
+      <path d="M0 410 190 330 335 360 470 285 630 370 790 290 950 365 1110 300 1260 370 1440 315v105H0Z" opacity=".55"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <button class="brand" id="brandHome" type="button" aria-label="任務清單委託欄，回到委託列表">
+        <span class="brand__crest" aria-hidden="true"><svg><use href="#icon-crest"></use></svg></span>
+        <span class="brand__text">
+          <span class="brand__name">任務清單</span>
+          <span class="brand__sub">GUILD QUEST BOARD</span>
+        </span>
+      </button>
+      <button class="profile-chip" id="profileChip" type="button" aria-label="開啟設定，切換目前使用的獵人">
+        <span class="avatar avatar--gold" id="profileChipAvatar" aria-hidden="true">獵</span>
+        <span class="profile-chip__name" id="profileChipName">獵人 A</span>
+        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+      </button>
+      <button class="icon-button icon-button--sound" id="soundToggle" type="button" aria-pressed="true" aria-label="音效已開啟，點擊靜音" title="音效開關">
+        <svg class="icon" aria-hidden="true"><use id="soundToggleIcon" href="#icon-sound-on"></use></svg>
+      </button>
+      <button class="icon-button" id="settingsBtn" type="button" aria-label="開啟公會設定">
+        <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+      </button>
+    </header>
+
+    <div class="combo-meter" id="comboMeter" role="status" aria-live="polite" hidden>
+      <span class="combo-meter__flame" aria-hidden="true"><svg class="icon"><use href="#icon-flame"></use></svg></span>
+      <span class="combo-meter__text">
+        <strong id="comboMeterText">2x COMBO!</strong>
+        <small>今日連續討伐</small>
+      </span>
+    </div>
+
+    <div class="offline-banner" id="offlineBanner" role="status" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+      <span>目前離線。你仍可查看及修改本機委託；地圖底圖與地點搜尋需要連線。</span>
+    </div>
+
+    <main id="appMain">
+      <section class="view" id="viewQuests" aria-label="委託列表">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero__copy">
+            <p class="eyebrow eyebrow--line daily-brief__date">
+              <span id="todayLabel">12月30日 · 星期三</span>
+              <span class="daily-brief__sep">·</span>
+              <span id="greeting">獵人 A 的值勤簡報</span>
+            </p>
+            <h1 class="hero__heading daily-brief__heading" id="heroTitle">今日 <em>出勤簡報</em></h1>
+            <div class="daily-brief">
+              <div class="daily-brief__text">
+                <section class="daily-card daily-card--weather" aria-labelledby="weatherHeading">
+                  <div class="daily-card__head">
+                    <span class="daily-card__icon" aria-hidden="true"><svg class="icon"><use id="weatherIconUse" href="#icon-sun"></use></svg></span>
+                    <h2 id="weatherHeading">天氣 · 香港</h2>
+                    <span class="daily-card__credit">Open-Meteo</span>
+                  </div>
+                  <p class="daily-card__main" id="weatherMain">正在查看天氣…</p>
+                  <p class="daily-card__sub" id="weatherSub">出門前記得看看天色。</p>
+                </section>
+                <div class="daily-brief__pair">
+                  <section class="daily-card daily-card--fortune" aria-labelledby="fortuneHeading">
+                    <div class="daily-card__head">
+                      <h2 id="fortuneHeading">今日運勢 · 趣味</h2>
+                      <span class="daily-card__tag" id="fortuneLevel">大吉</span>
+                    </div>
+                    <p class="daily-card__main" id="fortuneMain">宜主動出擊，今日適合把想了很久的委託付諸行動。</p>
+                    <p class="daily-card__sub" id="fortuneSub">宜：主動出發 · 忌：臨時改期</p>
+                  </section>
+                  <section class="daily-card daily-card--notice" aria-labelledby="noticeHeading">
+                    <div class="daily-card__head">
+                      <h2 id="noticeHeading">注意事項</h2>
+                    </div>
+                    <p class="daily-card__main daily-card__main--notice" id="noticeText">出發前先確認店舖營業時間，免得白行一趟。</p>
+                  </section>
+                </div>
+              </div>
+              <figure class="daily-gallery" id="dailyGallery">
+                <div class="daily-gallery__frame">
+                  <img class="daily-gallery__image" id="dailyGalleryImage" src="./images/gallery/rabbit.svg" alt="月下兔子插畫" decoding="async">
+                  <span class="daily-gallery__tape" aria-hidden="true"></span>
+                </div>
+                <figcaption class="daily-gallery__caption">
+                  <span class="daily-gallery__title" id="dailyGalleryCaption">月下祈願 · 兔子</span>
+                  <span class="daily-gallery__controls">
+                    <button class="daily-gallery__btn" id="galleryPrev" type="button" aria-label="上一張插畫">‹</button>
+                    <span class="daily-gallery__counter" id="galleryCounter">1 / 1</span>
+                    <button class="daily-gallery__btn" id="galleryNext" type="button" aria-label="下一張插畫">›</button>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="hero__actions">
+              <button class="btn btn--primary" id="heroAddBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                張貼新委託
+              </button>
+              <button class="btn btn--ghost" id="heroMapBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg>
+                翻開地圖
+              </button>
+            </div>
+          </div>
+
+          <aside class="guild-card" aria-label="公會進度">
+            <div class="guild-card__head">
+              <span class="eyebrow">公會進度</span>
+              <span class="guild-card__tag">進度一覽</span>
+            </div>
+            <div class="guild-ring" id="progressRing" style="--p: 0" role="img" aria-label="委託完成度 0%">
+              <div class="guild-ring__inner">
+                <strong id="progressPercent">0%</strong>
+                <span>完成度</span>
+              </div>
+            </div>
+            <p class="guild-caption" id="progressCaption">未有委託，貼上第一張委託吧。</p>
+            <div class="guild-stats">
+              <div><strong id="statOpen">0</strong><span>待出發</span></div>
+              <div><strong id="statDone">0</strong><span>已完成</span></div>
+              <div><strong id="statTotal">0</strong><span>總委託</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="hunter-status" id="hunterStatus" aria-label="獵人狀態">
+          <div class="hunter-status__identity">
+            <span class="wax-seal hunter-status__seal" aria-hidden="true">
+              <small>Lv</small>
+              <strong id="hunterLevel">1</strong>
+            </span>
+            <div class="hunter-status__who">
+              <p class="eyebrow">獵人狀態 · <span id="hunterName">獵人 A</span></p>
+              <strong class="hunter-status__title" id="hunterTitle">見習獵人</strong>
+            </div>
+          </div>
+          <div class="hunter-exp">
+            <div class="hunter-exp__head">
+              <span>經驗值 EXP</span>
+              <span id="hunterExpText">0 / 100</span>
+            </div>
+            <div class="hunter-exp__track" id="hunterExpBar" role="progressbar" aria-label="獵人經驗值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="hunter-exp__fill" id="hunterExpFill"></span>
+            </div>
+            <p class="hunter-exp__hint" id="hunterExpHint">完成委託可累積經驗</p>
+          </div>
+          <div class="hunter-status__counters">
+            <button class="hunter-counter hunter-counter--reward" id="rewardOpenBtn" type="button" title="打開獎勵券">
+              <svg class="icon" aria-hidden="true"><use href="#icon-coin"></use></svg>
+              <strong id="rewardOpenBalance">0</strong>
+              <span>獎勵分</span>
+            </button>
+            <div class="hunter-counter">
+              <svg class="icon" aria-hidden="true"><use href="#icon-flag"></use></svg>
+              <strong id="hunterDoneCount">0</strong>
+              <span>已達成</span>
+            </div>
+            <div class="hunter-counter">
+              <svg class="icon" aria-hidden="true"><use href="#icon-flame"></use></svg>
+              <strong id="hunterComboCount">0</strong>
+              <span>今日連擊</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="questLogTitle">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="questLogTitle">委託榜</h2>
+            </div>
+            <div class="filter-tabs" id="filterTabs" role="group" aria-label="篩選委託">
+              <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">
+                全部 <span class="filter-count" data-filter-count="all">0</span>
+              </button>
+              <button class="filter-tab" type="button" data-filter="open" aria-pressed="false">
+                待出發 <span class="filter-count" data-filter-count="open">0</span>
+              </button>
+              <button class="filter-tab" type="button" data-filter="done" aria-pressed="false">
+                已完成 <span class="filter-count" data-filter-count="done">0</span>
+              </button>
+              <button class="filter-tab" type="button" data-filter="archived" aria-pressed="false">
+                歷史 <span class="filter-count" data-filter-count="archived">0</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="board-hint" id="reorderHint">
+            <svg class="icon" aria-hidden="true"><use href="#icon-grip"></use></svg>
+            握住卡片提手可拖曳排序；完成超過 30 天的委託會自動收進「歷史」，列表每次顯示 30 張。
+          </p>
+
+          <div class="quest-board" id="questBoard">
+            <div class="quest-grid" id="questGrid"></div>
+            <button class="load-more-btn" id="loadMoreBtn" type="button" hidden></button>
+
+            <div class="empty-state" id="emptyState" hidden>
+              <div class="empty-state__crest" aria-hidden="true">
+                <svg class="icon"><use href="#icon-compass"></use></svg>
+              </div>
+              <h3 class="empty-state__title" id="emptyTitle">委託板還空空如也</h3>
+              <p class="empty-state__text" id="emptyText">把第一個想一起去的地方寫成委託，讓日常變成冒險。</p>
+              <button class="btn btn--primary btn--sm" id="emptyAction" type="button">張貼第一個委託</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="viewMap" aria-label="委託地圖" hidden>
+        <div class="map-heading">
+          <div>
+            <h1>委託地圖</h1>
+          </div>
+          <div class="map-filters" id="mapFilter" role="group" aria-label="篩選地圖上的委託">
+            <button class="map-filter is-active" type="button" data-map-filter="all" aria-pressed="true">
+              全部 <span class="count" data-map-count="all">0</span>
+            </button>
+            <button class="map-filter" type="button" data-map-filter="open" aria-pressed="false">
+              待出發 <span class="count" data-map-count="open">0</span>
+            </button>
+            <button class="map-filter" type="button" data-map-filter="done" aria-pressed="false">
+              已完成 <span class="count" data-map-count="done">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-wrap" id="mapWrap">
+            <div class="map-canvas guild-map" id="mainMap" role="region" aria-label="委託地圖，圖釘代表委託的出沒地點"></div>
+            <div class="map-legend" aria-hidden="true">
+              <span><i class="legend-dot legend-dot--open"></i>待出發</span>
+              <span><i class="legend-dot legend-dot--done"></i>已完成</span>
+            </div>
+            <button class="map-fab" id="mapFitBtn" type="button" aria-label="顯示全部委託" title="顯示全部委託">
+              <svg class="icon" aria-hidden="true"><use href="#icon-locate"></use></svg>
+            </button>
+            <div class="map-notice" id="mapNotice" role="status" hidden>
+              地圖底圖未能載入，但委託圖釘仍然可用。請檢查網絡連線。
+            </div>
+            <div class="map-empty" id="mapEmpty" hidden>
+              <div class="map-empty__inner">
+                <svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg>
+                <h2 id="mapEmptyTitle">未有委託標記</h2>
+                <p id="mapEmptyText">張貼委託時在地圖上釘選地點，圖釘就會出現在這裡。</p>
+                <button class="btn btn--primary btn--sm" id="mapEmptyAdd" type="button">張貼第一個委託</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="map-side" aria-label="已選委託">
+            <div id="mapPreview"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <button class="nav-item is-active" type="button" data-view="quests" aria-current="page">
+      <svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>
+      <span>委託</span>
+    </button>
+    <button class="nav-add" id="navAddBtn" type="button" aria-label="張貼新委託">
+      <span class="nav-add__seal"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></span>
+      <span class="nav-add__label">張貼</span>
+    </button>
+    <button class="nav-item" type="button" data-view="map">
+      <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg>
+      <span>地圖</span>
+    </button>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+  <!-- Quest detail -->
+  <section class="sheet sheet--detail" id="questSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1" hidden>
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close sheet__close--floating" type="button" data-close-modal aria-label="關閉委託詳情">
+      <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+    </button>
+    <div class="detail" id="detailContent"></div>
+  </section>
+
+  <!-- Quest form -->
+  <section class="sheet sheet--form" id="formSheet" role="dialog" aria-modal="true" aria-labelledby="formHeading" tabindex="-1" hidden>
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <div class="sheet__header">
+      <div>
+        <p class="eyebrow eyebrow--ink eyebrow--line" id="formKicker">新委託</p>
+        <h2 class="sheet__title" id="formHeading">張貼新委託</h2>
+      </div>
+      <button class="sheet__close" type="button" data-close-modal aria-label="關閉委託表單">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+
+    <form class="quest-form" id="questForm" novalidate>
+      <div class="sheet__scroll">
+        <p class="form-general-error" id="formGeneralError" role="alert" hidden></p>
+
+        <div class="field" id="titleField">
+          <div class="field__label-row">
+            <label class="field__label" for="questTitle">委託名稱</label>
+            <span class="field__count" id="titleCount">0 / 40</span>
+          </div>
+          <input class="text-input" id="questTitle" name="title" type="text" maxlength="40" placeholder="例如：買菜、行山、睇戲" autocomplete="off" enterkeyhint="next" aria-describedby="titleHint aiContinueStatus titleError">
+          <p class="field__hint" id="titleHint">公會會自動加上委託前綴，例如「【物資補給】調達：街市補給兩餸一湯」。</p>
+          <div class="ai-helper">
+            <button class="ai-continue-btn" id="aiContinueBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <span id="aiContinueLabel">AI 續寫</span>
+            </button>
+            <p class="ai-helper__note" id="aiContinueStatus" role="status">只寫「買菜」都可以，AI 會補成完整委託（需要 DeepSeek API）。</p>
+          </div>
+          <p class="field__error" id="titleError" role="alert"></p>
+        </div>
+
+        <fieldset class="field field--fieldset">
+          <legend class="field__label">委託類別</legend>
+          <div class="option-chips" id="categoryGroup" role="group" aria-label="委託類別">
+            <button class="option-chip" type="button" data-category="food" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bowl"></use></svg>美食
+            </button>
+            <button class="option-chip" type="button" data-category="stroll" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-footsteps"></use></svg>散步
+            </button>
+            <button class="option-chip" type="button" data-category="play" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>玩樂
+            </button>
+            <button class="option-chip" type="button" data-category="adventure" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-mountain"></use></svg>冒險
+            </button>
+            <button class="option-chip" type="button" data-category="daily" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>日常
+            </button>
+          </div>
+          <p class="field__error" id="categoryError" role="alert"></p>
+        </fieldset>
+
+        <div class="field">
+          <div class="field__label-row">
+            <span class="field__label" id="difficultyLabelText">委託難度</span>
+            <span class="field__count" id="difficultyLabel">2 星 · 小約會</span>
+          </div>
+          <div class="star-picker" id="difficultyGroup" role="group" aria-labelledby="difficultyLabelText">
+            <button class="star-btn" type="button" data-difficulty="1" aria-label="1 星" aria-pressed="false">
+              <svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </button>
+            <button class="star-btn" type="button" data-difficulty="2" aria-label="2 星" aria-pressed="false">
+              <svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </button>
+            <button class="star-btn" type="button" data-difficulty="3" aria-label="3 星" aria-pressed="false">
+              <svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </button>
+            <button class="star-btn" type="button" data-difficulty="4" aria-label="4 星" aria-pressed="false">
+              <svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </button>
+            <button class="star-btn" type="button" data-difficulty="5" aria-label="5 星" aria-pressed="false">
+              <svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </button>
+          </div>
+          <p class="field__error" id="difficultyError" role="alert"></p>
+        </div>
+
+        <div class="field" id="locationField">
+          <div class="field__label-row">
+            <label class="field__label" for="locationName">出沒地點</label>
+          </div>
+          <input class="text-input" id="locationName" name="locationName" type="text" maxlength="80" placeholder="例如：尖沙咀海濱花園" autocomplete="off" aria-describedby="locationError">
+          <button class="location-picker-btn" id="pickLocationBtn" type="button" aria-describedby="locationStatus">
+            <span class="location-picker-btn__icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-pin"></use></svg>
+            </span>
+            <span class="location-picker-btn__text">
+              <strong id="locationBtnTitle">在地圖上釘選位置</strong>
+              <span id="locationStatus">尚未選擇位置</span>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+          </button>
+          <p class="field__error" id="locationError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <label class="field__label" for="questWhen">出發時間 <span class="field__optional">可留空</span></label>
+          </div>
+          <input class="text-input" id="questWhen" name="scheduledAt" type="datetime-local" aria-describedby="whenError">
+          <p class="field__error" id="whenError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <label class="field__label" for="questNotes">委託備註 <span class="field__optional">可留空</span></label>
+            <span class="field__count" id="notesCount">0 / 200</span>
+          </div>
+          <textarea class="text-input" id="questNotes" name="notes" rows="4" maxlength="200" placeholder="有甚麼要提醒同行獵人？例如：記得帶外套、想食邊間店……" aria-describedby="notesError"></textarea>
+          <p class="field__error" id="notesError" role="alert"></p>
+        </div>
+
+        <div class="field" id="publisherField">
+          <div class="field__label-row">
+            <span class="field__label" id="publisherLabel">由哪位獵人張貼？</span>
+          </div>
+          <div class="profile-choice-row" id="publisherGroup" role="group" aria-label="選擇張貼人"></div>
+          <p class="form-note" id="publisherEditNote" hidden></p>
+          <p class="field__error" id="publisherError" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="sheet__footer">
+        <button class="btn btn--paper-ghost" id="formCancelBtn" type="button">取消</button>
+        <button class="btn btn--primary" id="formSubmitBtn" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+          張貼委託
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Settings -->
+  <section class="sheet sheet--settings" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1" hidden>
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <div class="sheet__header">
+      <div>
+        <p class="eyebrow eyebrow--ink eyebrow--line">本機設定</p>
+        <h2 class="sheet__title" id="settingsTitle">公會設定</h2>
+      </div>
+      <button class="sheet__close" type="button" data-close-modal aria-label="關閉設定">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="sheet__scroll">
+      <section class="settings-block" aria-labelledby="profilesHeading">
+        <div class="settings-block__head">
+          <span class="settings-block__icon" aria-hidden="true"><svg class="icon"><use href="#icon-edit"></use></svg></span>
+          <h3 id="profilesHeading">我們的稱呼</h3>
+        </div>
+        <p class="settings-desc">設定兩位獵人的名字，並選擇這部裝置目前由誰使用。每張委託都會標明張貼人與達成者。</p>
+        <form id="profileForm" novalidate>
+          <div class="profile-editor-list" id="profileEditors"></div>
+          <button class="btn btn--paper-ghost btn--sm" id="profileSaveBtn" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+            儲存稱呼
+          </button>
+        </form>
+        <p class="field__error" id="profileError" role="alert"></p>
+        <p class="settings-label">目前由誰使用這部裝置？</p>
+        <div class="profile-choice-row" id="activeProfileGroup" role="group" aria-label="選擇目前使用的獵人"></div>
+      </section>
+
+      <section class="settings-block" aria-labelledby="installHeading">
+        <div class="settings-block__head">
+          <span class="settings-block__icon" aria-hidden="true"><svg class="icon"><use href="#icon-smartphone"></use></svg></span>
+          <h3 id="installHeading">帶去手機用</h3>
+        </div>
+        <p class="settings-desc">把「任務清單」加到主畫面，之後就可以像 App 一樣打開。已支援離線查看委託。</p>
+        <button class="btn btn--primary btn--sm btn--block" id="installBtn" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-smartphone"></use></svg>
+          安裝到主畫面
+        </button>
+        <div class="install-help" id="installHelp"></div>
+      </section>
+
+      <section class="settings-block" aria-labelledby="aiHeading">
+        <div class="settings-block__head">
+          <span class="settings-block__icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkles"></use></svg></span>
+          <h3 id="aiHeading">AI 續寫（DeepSeek）</h3>
+        </div>
+        <p class="settings-desc">在委託表單寫幾個字（例如「買菜」），按「AI 續寫」就會補成完整的委託。API Key 只儲存在這部裝置的瀏覽器，不會寫入備份或專案檔。</p>
+        <form id="aiForm" class="ai-settings" novalidate>
+          <label class="field__label" for="aiApiKey">DeepSeek API Key</label>
+          <input class="text-input" id="aiApiKey" type="password" name="apiKey" autocomplete="off" placeholder="sk-..." spellcheck="false">
+          <p class="field__hint">也可以不填，改用環境變數 <code>DEEPSEEK_API_KEY</code> 啟動 <code>npm start</code>。</p>
+          <div class="settings-actions ai-settings__actions">
+            <button class="btn btn--primary btn--sm settings-action" id="aiSaveBtn" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>儲存 Key
+            </button>
+            <button class="btn btn--paper-ghost btn--sm settings-action" id="aiClearBtn" type="button">清除 Key</button>
+          </div>
+        </form>
+        <p class="settings-message" id="aiMessage" role="alert" hidden></p>
+        <p class="settings-hint">按下 AI 續寫時，表單上的委託文字會傳送到 DeepSeek；預設模型為 deepseek-flash，費用由你的 API 帳戶計算。</p>
+      </section>
+
+      <section class="settings-block" aria-labelledby="dataHeading">
+        <div class="settings-block__head">
+          <span class="settings-block__icon" aria-hidden="true"><svg class="icon"><use href="#icon-info"></use></svg></span>
+          <h3 id="dataHeading">委託資料</h3>
+        </div>
+        <p class="settings-desc" id="dataSummary">委託資料只保存在這部裝置的瀏覽器。</p>
+        <div class="settings-actions">
+          <button class="btn btn--paper-ghost btn--sm settings-action" id="exportBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>匯出備份
+          </button>
+          <button class="btn btn--paper-ghost btn--sm settings-action" id="importBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>匯入備份
+          </button>
+          <button class="btn btn--paper-ghost btn--sm settings-action" id="clearSamplesBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-flag"></use></svg>清除範例委託
+          </button>
+          <button class="btn btn--sm btn--danger-soft settings-action" id="clearAllBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>清除全部資料
+          </button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <p class="settings-message" id="dataMessage" role="alert" hidden></p>
+        <p class="settings-hint">目前是單機版本：兩部手機的資料未會自動同步。你可以用備份檔搬移或保存委託。等級、獎勵分與連擊都由委託紀錄即時推算；完成超過 30 天會自動收進歷史；獎勵券紀錄也會隨備份保存。</p>
+        <p class="settings-version" id="settingsVersion">任務清單 v0.5.0 · 資料格式 v1 · 本機儲存</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- Reward coupons -->
+  <section class="sheet sheet--rewards" id="rewardSheet" role="dialog" aria-modal="true" aria-labelledby="rewardHeading" tabindex="-1" hidden>
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <div class="sheet__header">
+      <div>
+        <p class="eyebrow eyebrow--ink eyebrow--line">二人獎勵</p>
+        <h2 class="sheet__title" id="rewardHeading">獎勵券</h2>
+      </div>
+      <button class="sheet__close" type="button" data-close-modal aria-label="關閉獎勵券">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet__scroll reward-sheet">
+      <p class="reward-intro">完成委託會累積「獎勵分」，與 EXP 分開計算。你可以寫獎勵券送給對方，對方用自己賺回來的獎勵分兌換；切換使用者就可以寫另一方向。</p>
+      <div class="reward-balance-grid">
+        <div class="reward-balance-card reward-balance-card--mine">
+          <span class="reward-balance-card__label">你的可用獎勵分</span>
+          <strong id="rewardBalanceMine">0</strong>
+          <small id="rewardBalanceMineHint">已賺 0 · 已用 0</small>
+        </div>
+        <div class="reward-balance-card">
+          <span class="reward-balance-card__label">對方的可用獎勵分</span>
+          <strong id="rewardBalanceTheirs">0</strong>
+          <small id="rewardBalanceTheirsHint">已賺 0 · 已用 0</small>
+        </div>
+      </div>
+      <form class="reward-form" id="rewardForm" novalidate>
+        <h3 class="reward-subtitle">寫一張獎勵券</h3>
+        <p class="reward-direction" id="rewardDirection">以獵人名義，寫給對方：</p>
+        <div class="reward-form__row">
+          <div class="field">
+            <label class="field__label" for="rewardGift">禮物／獎勵內容</label>
+            <input class="text-input" id="rewardGift" type="text" maxlength="40" placeholder="例如：請你飲珍珠奶茶" autocomplete="off" aria-describedby="rewardGiftError rewardFormError">
+            <p class="field__error" id="rewardGiftError" role="alert"></p>
+          </div>
+          <div class="field reward-form__cost">
+            <label class="field__label" for="rewardCost">所需獎勵分</label>
+            <input class="text-input" id="rewardCost" type="number" inputmode="numeric" min="1" max="9999" step="1" value="50" aria-describedby="rewardCostError rewardFormError">
+            <p class="field__error" id="rewardCostError" role="alert"></p>
+          </div>
+        </div>
+        <p class="field__error" id="rewardFormError" role="alert" hidden></p>
+        <div class="reward-form__actions">
+          <button class="btn btn--primary btn--sm" id="rewardCreateBtn" type="submit">寫給對方</button>
+        </div>
+      </form>
+      <section class="reward-section" aria-labelledby="rewardIncomingHeading">
+        <div class="reward-section__head">
+          <h3 id="rewardIncomingHeading">送給你的券</h3>
+          <span>用自己賺到的獎勵分兌換</span>
+        </div>
+        <div class="reward-list" id="rewardIncomingList"></div>
+      </section>
+      <section class="reward-section" aria-labelledby="rewardOutgoingHeading">
+        <div class="reward-section__head">
+          <h3 id="rewardOutgoingHeading">你送出的券</h3>
+          <span>等對方用獎勵分兌換</span>
+        </div>
+        <div class="reward-list" id="rewardOutgoingList"></div>
+      </section>
+      <section class="reward-section" aria-labelledby="rewardHistoryHeading">
+        <div class="reward-section__head">
+          <h3 id="rewardHistoryHeading">已兌換紀錄</h3>
+          <span>記得把禮物送給對方</span>
+        </div>
+        <div class="reward-list" id="rewardHistoryList"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Map picker -->
+  <section class="sheet sheet--full picker" id="mapPickerSheet" role="dialog" aria-modal="true" aria-labelledby="pickerHeading" tabindex="-1" hidden>
+    <div class="picker__header">
+      <button class="picker__back" type="button" data-close-modal aria-label="返回委託表單">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+      </button>
+      <div>
+        <p class="eyebrow">釘選地點</p>
+        <h2 id="pickerHeading">在地圖上釘選地點</h2>
+      </div>
+    </div>
+
+    <div class="picker__search">
+      <form class="search-box" id="pickerSearchForm" role="search">
+        <svg class="icon search-box__icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        <label class="sr-only" for="pickerSearchInput">搜尋地點</label>
+        <input class="search-input" id="pickerSearchInput" type="search" placeholder="搜尋地點，例如：尖沙咀碼頭" autocomplete="off" enterkeyhint="search">
+        <button class="search-submit" id="pickerSearchBtn" type="submit" aria-label="搜尋地點">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        </button>
+      </form>
+      <p class="picker__note" id="pickerSearchNote" role="status"></p>
+    </div>
+
+    <div class="picker__map-wrap">
+      <div class="map-canvas picker-map" id="pickerMap" role="region" aria-label="出沒地點選擇地圖，點擊或拖動圖釘選擇位置"></div>
+      <div class="map-notice" id="pickerTileNotice" role="status" hidden>
+        地圖底圖未能載入，但你仍可點擊空白位置或用目前位置標記。
+      </div>
+      <div class="search-results" id="pickerResults" hidden></div>
+    </div>
+
+    <div class="picker__footer">
+      <div class="picker__selection" id="pickerSelection">
+        <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+        <span id="pickerStatus" role="status">在地圖上點一下，或先搜尋地點。</span>
+      </div>
+      <div class="picker__actions">
+        <button class="btn btn--outline-light btn--sm" id="useLocationBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-locate"></use></svg>
+          使用目前位置
+        </button>
+        <button class="btn btn--primary btn--sm" id="confirmLocationBtn" type="button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+          使用這個位置
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirm dialog -->
+  <div class="confirm-layer" id="confirmDialog" hidden>
+    <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" tabindex="-1">
+      <div class="confirm__seal" aria-hidden="true">
+        <svg class="icon"><use href="#icon-flag"></use></svg>
+      </div>
+      <h2 id="confirmTitle">確定嗎？</h2>
+      <p id="confirmMessage"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--paper-ghost" id="confirmCancelBtn" type="button">取消</button>
+        <button class="btn btn--primary" id="confirmOkBtn" type="button">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="toast__icon" id="toastIcon" aria-hidden="true"></span>
+    <span class="toast__message" id="toastMessage"></span>
+    <button class="toast__action" id="toastAction" type="button" hidden></button>
+  </div>
+
+  <!-- Level up flash -->
+  <div class="levelup" id="levelUpOverlay" role="status" aria-live="assertive" aria-atomic="true" hidden>
+    <div class="levelup__flash" aria-hidden="true"></div>
+    <div class="levelup__card">
+      <span class="eyebrow">公會等級提升</span>
+      <strong class="levelup__title">LEVEL UP!</strong>
+      <span class="levelup__sub" id="levelUpText"></span>
+    </div>
+  </div>
+
+  <!-- Seal slam / particle layer -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript">「任務清單」需要啟用 JavaScript 才能顯示委託及地圖。</div>
+  </noscript>
+
+  <script src="./vendor/leaflet.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
