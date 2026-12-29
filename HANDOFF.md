@@ -3,8 +3,8 @@
 - **最後更新：** 2026-12-30（Asia/Hong_Kong）
 - **專案位置：** 專案根目錄（本文件所在資料夾）
 - **原始工作位置：** 已整合到目前專案根目錄，不再保留其他副本。
-- **目前狀態：** 可用的單機 PWA 網頁版（v0.5.1，已改名「任務清單」）；主要功能、沉浸式音效／蓋章儀式、拖拽排序、角色數值、紙本主題、今日出勤簡報、可輪播首頁插畫、DeepSeek AI 續寫、30 天自動歸檔／歷史、二人獎勵券、生日星座與運勢 API provider 已完成並測試（AI 以本機 mock 上游驗證，未用真實 API Key 實測）。未部署上網、未做雙人雲端同步、未包成原生 App、未在實體 iPhone／華為手機測試。
-- **背景進程：** 第三／五／六輪啟動的測試伺服器（4174／4175）與 mock AI（4181）收工前已關閉；沒有背景進程或瀏覽器分頁需要清理。**用戶自己開的 4173 `npm start` 程序在第三輪開始時已在運行，不是本 agent 啟動的；如用戶未曾重開，舊伺服器程式不會有 `/api/gallery`、`/api/ai/continue` 路由，提醒 Ctrl+C 重開。**
+- **目前狀態：** 可用的單機 PWA 網頁版（v0.5.2，已改名「任務清單」）；主要功能、沉浸式音效／蓋章儀式、拖拽排序、角色數值、紙本主題、今日出勤簡報、可輪播首頁插畫、DeepSeek AI 續寫、30 天自動歸檔／歷史、二人獎勵券、生日星座與運勢 API provider 已完成並測試（AI 以本機 mock 上游驗證，未用真實 API Key 實測）。未部署上網、未做雙人雲端同步、未包成原生 App、未在實體 iPhone／華為手機測試。
+- **背景進程：** 第三／五／六／八輪啟動的測試伺服器（4174／4175）與 mock AI（4181）收工前已關閉；沒有背景進程或瀏覽器分頁需要清理。**用戶自己開的 4173 `npm start` 程序在第三輪開始時已在運行，不是本 agent 啟動的；如用戶未曾重開，舊伺服器程式不會有 `/api/gallery`、`/api/ai/continue` 路由，提醒 Ctrl+C 重開。**
 - **舊有壓縮包：** 上一版 `huntdate-app.zip`（若仍存在）；本輪修改直接落在目前專案資料夾，未重新打包。
 
 ## 用戶的需求
@@ -85,7 +85,7 @@
 - `sw.js` 已改為**網絡優先、失敗才回退快取**；導航請求成功時同步更新 `./index.html` 快取。
 - 由舊 shell 快取升級到新版本時，`activate` 會刪除舊快取、`clients.claim()`，並對現有視窗分頁呼叫 `client.navigate(client.url)` 自動重新載入；首次安裝（沒有舊 shell 快取）不會重載。
 - 本機伺服器 `scripts/serve.mjs` 對 `sw.js` 回傳 `Cache-Control: no-store`，其餘檔案 `no-cache`。
-- 第二輪當時設定頁版本字串顯示 `任務清單 v0.2.0 · 資料格式 v1 · 本機儲存`；第三輪曾升至 v0.3.0，第四輪改名時升至 v0.3.1，第五輪加入歷史與獎勵券升至 v0.4.0，第六輪加入生日／運勢 API 升至 v0.5.0，第七輪修正 hover 音效升至 **v0.5.1**（`package.json`、`APP_VERSION`、HTML 初值三處同步），目前快取為 `huntdate-shell-v17`。
+- 第二輪當時設定頁版本字串顯示 `任務清單 v0.2.0 · 資料格式 v1 · 本機儲存`；第三輪曾升至 v0.3.0，第四輪改名時升至 v0.3.1，第五輪加入歷史與獎勵券升至 v0.4.0，第六輪加入生日／運勢 API 升至 v0.5.0，第七輪修正 hover 音效升至 v0.5.1，第八輪把完成委託的蓋章音效調柔和升至 **v0.5.2**（`package.json`、`APP_VERSION`、HTML 初值三處同步），目前快取為 `huntdate-shell-v18`。
 - 若用戶瀏覽器仍由更舊的 SW 控制：先確認終端機 `npm start` 仍在 4173、開啟 `http://127.0.0.1:4173`，然後重新整理一次（新 SW 安裝後會自動再載入）；仍不行才用 Ctrl+Shift+R 或 DevTools → Application → Service Workers → Unregister／Clear storage。
 - 實測：在仍留有 v11 快取的瀏覽器環境開啟後，SW 更新至當時的 v12、caches 只剩 `huntdate-shell-v12`、console 無錯誤；`sw.js` 回應 `Cache-Control: no-store`。第三輪已再升 v13，網絡優先策略沿用。
 
@@ -225,6 +225,32 @@
 - 最終 static check：cacheDom 154 個 ID 全部存在、SVG symbols 全部存在、CSS 大括號 860／860 成對、SW 清單檔案全部存在、cache `huntdate-shell-v17`、`hasHoverListener:false`、`APP_VERSION:0.5.1`。
 - 未重新做影片實錄／實機聽感測試；因自動 hover 音效已移除，正常操作預期不會再聽到第一個奇怪音效。臨時影片分析資料夾 `.tmp-video` 已刪除，沒有殘留測試伺服器或瀏覽器分頁。
 
+## 第八輪修正（2026-12-30）：完成委託的蓋章音效柔和化
+
+### 診斷與實測
+
+- 用戶回報「聲音還是有」，並在 DevTools 的 click 中斷點找到 `dom.questGrid` 的 click handler；之後確認有問題的是完成委託的「蓋章下去」音效，取消／改回待出發的 undo 音效沒有問題。
+- 以 Edge DevTools 實際操作：Sources → 事件接聽程式中斷點 → 滑鼠 → click；按「海旁散步」的「蓋章完成」後，Call Stack 停在 `(匿名) app.js:2957`，`event.target` 為 `button.quest-check`、`id` 為 `sample-promenade`。之後取消 click 中斷點並 Resume。
+- 源碼追蹤：這個 click handler 本身不出聲；toggle 分支呼叫 `toggleQuestFromUi()`。完成 pending 委託時，`!wasDone` 分支會呼叫 `sfx.stamp()`（約 app.js:2002）、130ms 後 `sfx.chord()`（app.js:2003），combo ≥2 再 `sfx.combo()`（app.js:2013）；點已完成委託改回待出發則在 app.js:2056 呼叫 `sfx.undo()`。點卡片其他位置會經 `openDetail()`，在 app.js:1378 播放 `sfx.paper()`。用戶確認 `undo()` 沒有問題。
+
+### 修正
+
+- 用戶選擇將蓋章聲改成柔和版。`js/sfx.js` 的 `stamp()`：
+  - sine 128→42Hz 音量 `0.55 → 0.34`
+  - triangle 70→38Hz 音量 `0.22 → 0.13`
+  - lowpass noise 音量 `0.3 → 0.16`
+  - **移除** 2400Hz bandpass noise 高頻層
+- `chord()`、`combo()`、`undo()` 及其他音效完全沒有改動。`toggleQuestFromUi()` 的流程和動畫也沒有改。
+- 版本升至 **v0.5.2**（`APP_VERSION`、`package.json`、`index.html` 設定頁初值三處同步）；`sw.js` 快取升至 `huntdate-shell-v18`。README 音效說明與部署小提醒已更新。
+
+### 本輪驗證
+
+- `npm test`：**51 項全部通過**（36 項 model ＋ 15 項 features），EXIT=0。
+- `node --check`：`js/sfx.js`、`js/app.js`、`sw.js` 全部通過。
+- 靜態檢查：cacheDom 154 個 ID 全部存在、SVG symbols 全部存在、CSS 大括號 860／860 成對、SW 清單檔案全部存在、cache `huntdate-shell-v18`、版本 `0.5.2`、`hasHoverListener:false`、`stampHas2400:false`、stamp volumes `[0.34,0.13,0.16]`、`chordUnchanged:true`。
+- 臨時伺服器 4174（實際 port）：頁面顯示 v0.5.2、快取 `huntdate-shell-v18`，載入 `js/sfx.js` 的 stamp 已移除 2400Hz 層；console 沒有錯誤。測試後已關閉臨時伺服器與瀏覽器分頁。
+- 未做：實機／不同喇叭的主觀聽感測試；音量是否合適需由用戶試聽後再微調。
+
 ## 重要限制（不要誤以為已具備）
 
 1. **沒有跨裝置同步。** 所有資料只存在當前瀏覽器的 `localStorage`，key 為 `huntdate:guild:v1`；兩部手機不會自動共享委託。
@@ -297,8 +323,8 @@ npm test
 ## 接手時的重要技術細節
 
 - 資料格式 `SCHEMA_VERSION = 1`；三輪都沒有改動委託的儲存形狀（只新增由委託推算的純函數與獨立 localStorage key）。日後修改資料形狀時要在 `normalizeState()` 加入 migration。
-- 改動任何被 Service Worker 快取的檔案後，要將 `sw.js` 的 `CACHE_NAME` 版本加一（目前是 `huntdate-shell-v17`）；否則已安裝 PWA 的離線快取會仍是舊檔。現時同源請求網絡優先，連線正常時會即時讀到新檔；升級時 SW 會自動重新載入舊分頁。快取的檔案包括 `js/ai.js`、`js/daily.js`、`js/fortune.js`、`js/gallery.js`、`images/gallery.json`、`images/gallery/rabbit.svg`、`fortune-api.json`。
-- **版本字串**：`APP_VERSION = '0.5.1'` 在 `js/app.js`；`package.json` 亦為 `0.5.1`；設定頁底部顯示「任務清單 v0.5.1 · 資料格式 v1 · 本機儲存」。`index.html` 的 `#settingsVersion` 初值同步。日後改版本要三處一起改（HTML 初值、APP_VERSION、package.json）。
+- 改動任何被 Service Worker 快取的檔案後，要將 `sw.js` 的 `CACHE_NAME` 版本加一（目前是 `huntdate-shell-v18`）；否則已安裝 PWA 的離線快取會仍是舊檔。現時同源請求網絡優先，連線正常時會即時讀到新檔；升級時 SW 會自動重新載入舊分頁。快取的檔案包括 `js/ai.js`、`js/daily.js`、`js/fortune.js`、`js/gallery.js`、`images/gallery.json`、`images/gallery/rabbit.svg`、`fortune-api.json`。
+- **版本字串**：`APP_VERSION = '0.5.2'` 在 `js/app.js`；`package.json` 亦為 `0.5.2`；設定頁底部顯示「任務清單 v0.5.2 · 資料格式 v1 · 本機儲存」。`index.html` 的 `#settingsVersion` 初值同步。日後改版本要三處一起改（HTML 初值、APP_VERSION、package.json）。
 - **音效 hover**：第七輪已刪除 `app.js` 的 `mouseover` hover 音效 listener 及 `lastHoverSfxAt` 節流變數；`sfx.hover()` 保留但改為柔和低音（noise bandpass 700Hz + sine 380→300Hz，volume 0.018/0.022），不再自動播放。原因是影片音軌第一個尖叫聲（約 1.40–1.45s，1300→1120Hz）來自舊 `hover()` 的 sine 1320→920Hz + highpass noise 2100Hz；會時有時無是因為 140ms throttle、只限 hover/fine pointer、以及點擊後卡片重繪。`app.js` 在原本 listener 位置留有註解，如要自訂 hover 可自行加回；`tick()`（按鈕短音）未改。
 - **名稱**：2026-12-30 第四輪依用戶要求把顯示名稱由「獵約」改為「任務清單」；品牌副標仍為 `GUILD QUEST BOARD`，內部 localStorage key（`huntdate:*`）與 PWA 開啟捷徑、Service Worker 作用域不變，以保留既有資料。README／HANDOFF 內舊稱呼已一併替換為「任務清單」。
 - **歸檔／歷史**：`archived` 只可在 done 設 true；`setQuestStatus()` 任何手動狀態改動都會清 false。`filterQuests()` 現在回傳 active（all/open/done）或 archived；如日後有代碼由 raw `state.quests` 做統計，記得先 `getActiveQuests()`（除了 EXP／獎勵分／已達成總數要包含歷史）。UI 上限常數 `QUEST_PAGE_SIZE = 30` 在 `js/app.js`；列表狀態 `ui.listLimit`，切換 filter 或 empty action 要重設。`archiveStateIfNeeded()` 要在 init／reload／visibility／每小時 interval／import 後呼叫；不要在 `renderAll()` 內直接呼叫（會遞迴 commitState）。

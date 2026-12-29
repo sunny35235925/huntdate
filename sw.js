@@ -3,7 +3,7 @@
 // the files on disk; the cache is kept as the offline fallback. Map tiles and
 // Nominatim geocoding go straight to the network and are not intercepted.
 
-const CACHE_NAME = 'huntdate-shell-v17';
+const CACHE_NAME = 'huntdate-shell-v18';
 const SHELL_ASSETS = [
   './',
   './index.html',

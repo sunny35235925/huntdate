@@ -204,13 +204,12 @@ export const sfx = {
     });
   },
 
-  /** The heavy thud of a red seal hitting parchment. */
+  /** The heavy thud of a red seal hitting parchment; softened in v0.5.2. */
   stamp() {
     perform((ctx, now) => {
-      tone(ctx, { type: 'sine', frequency: 128, to: 42, start: now, duration: 0.19, volume: 0.55, attack: 0.003 });
-      tone(ctx, { type: 'triangle', frequency: 70, to: 38, start: now + 0.01, duration: 0.14, volume: 0.22, attack: 0.002 });
-      noise(ctx, { start: now, duration: 0.1, volume: 0.3, filter: 'lowpass', frequency: 900, to: 220, q: 0.8 });
-      noise(ctx, { start: now + 0.04, duration: 0.075, volume: 0.07, filter: 'bandpass', frequency: 2400, q: 0.9 });
+      tone(ctx, { type: 'sine', frequency: 128, to: 42, start: now, duration: 0.19, volume: 0.34, attack: 0.003 });
+      tone(ctx, { type: 'triangle', frequency: 70, to: 38, start: now + 0.01, duration: 0.14, volume: 0.13, attack: 0.002 });
+      noise(ctx, { start: now, duration: 0.1, volume: 0.16, filter: 'lowpass', frequency: 900, to: 220, q: 0.8 });
     });
   },
 

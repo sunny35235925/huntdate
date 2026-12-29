@@ -60,7 +60,7 @@ import {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SYNC_CHANNEL = 'huntdate-guild-sync';
-const APP_VERSION = '0.5.1';
+const APP_VERSION = '0.5.2';
 const WEATHER_STORAGE_KEY = 'huntdate:weather:v1';
 const WEATHER_TTL_MS = 30 * 60 * 1000;
 const DIFFICULTY_LABELS = {
