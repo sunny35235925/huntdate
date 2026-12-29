@@ -60,7 +60,7 @@ import {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SYNC_CHANNEL = 'huntdate-guild-sync';
-const APP_VERSION = '0.5.0';
+const APP_VERSION = '0.5.1';
 const WEATHER_STORAGE_KEY = 'huntdate:weather:v1';
 const WEATHER_TTL_MS = 30 * 60 * 1000;
 const DIFFICULTY_LABELS = {
@@ -112,7 +112,6 @@ let toastActionHandler = null;
 let installListenerAttached = false;
 let boardSorter = null;
 let levelUpTimer = null;
-let lastHoverSfxAt = 0;
 let dailyGallery = null;
 let weatherInfo = null;
 let weatherLoading = null;
@@ -2960,19 +2959,10 @@ function bindEvents() {
     openDetail(id);
   });
 
-  dom.questGrid.addEventListener('mouseover', (event) => {
-    if (typeof window.matchMedia !== 'function' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      return;
-    }
-    const target = event.target instanceof Element ? event.target : null;
-    const card = target ? target.closest('.quest-card') : null;
-    if (!card) return;
-    if (event.relatedTarget instanceof Node && card.contains(event.relatedTarget)) return;
-    const now = performance.now();
-    if (now - lastHoverSfxAt < 140) return;
-    lastHoverSfxAt = now;
-    sfx.hover();
-  });
+  // Card hover SFX is intentionally not wired: the previous high tick was harsh
+  // and fired inconsistently because of throttling and card re-renders. If you
+  // want a hover sound later, call sfx.hover() (now a soft low tap) or your own
+  // audio from a deliberate pointerover handler here.
 
   dom.questGrid.addEventListener('keydown', (event) => {
     if (event.target.matches('.quest-card') && (event.key === 'Enter' || event.key === ' ')) {

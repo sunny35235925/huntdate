@@ -173,11 +173,16 @@ export const sfx = {
     });
   },
 
-  /** Soft "ka-da" when a parchment card is hovered. */
+  /**
+   * Optional, very soft low "tap" for hover. Automatic card-hover playback was
+   * removed in v0.5.1 because the old high 1320Hz sine + high-pass noise was
+   * harsh and the trigger was throttled/re-render dependent. Kept for anyone
+   * who explicitly wants to wire a subtle hover sound.
+   */
   hover() {
     perform((ctx, now) => {
-      noise(ctx, { start: now, duration: 0.032, volume: 0.05, filter: 'highpass', frequency: 2100, q: 0.7 });
-      tone(ctx, { type: 'sine', frequency: 1320, to: 920, start: now, duration: 0.042, volume: 0.035, attack: 0.001 });
+      noise(ctx, { start: now, duration: 0.028, volume: 0.018, filter: 'bandpass', frequency: 700, q: 0.8 });
+      tone(ctx, { type: 'sine', frequency: 380, to: 300, start: now, duration: 0.035, volume: 0.022, attack: 0.003 });
     });
   },
 

@@ -1,0 +1,14 @@
+.npm-cache/
+.tmp-*/
+node_modules/
+*.tgz
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local reference material, not part of the web app
+參考/
+任務種類.html
+任務種類_files/

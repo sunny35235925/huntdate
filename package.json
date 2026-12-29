@@ -1,0 +1,15 @@
+{
+  "name": "huntdate-guild-board",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "description": "任務清單 — 給兩個人一起用的公會委託欄 PWA（蓋章儀式、Web Audio 音效、EXP／連擊、拖拽排序）",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/model.test.mjs && node tests/features.test.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED"
+}
