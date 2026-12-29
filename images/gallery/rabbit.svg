@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="rabbitTitle rabbitDesc">
+  <title id="rabbitTitle">月下祈願的兔子</title>
+  <desc id="rabbitDesc">暮色山丘前，一隻圍著紅圍巾的白兔坐在石頭上，抬頭望向月亮，旁邊垂著柿子樹枝。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243541"/>
+      <stop offset=".48" stop-color="#4b6467"/>
+      <stop offset=".78" stop-color="#9a9c88"/>
+      <stop offset="1" stop-color="#d8b487"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fbf0d3" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#f3dfb4" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f3dfb4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".45" r=".78">
+      <stop offset=".58" stop-color="#101817" stop-opacity="0"/>
+      <stop offset="1" stop-color="#101817" stop-opacity=".5"/>
+    </radialGradient>
+    <linearGradient id="fruit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef9a5a"/>
+      <stop offset=".6" stop-color="#d4763c"/>
+      <stop offset="1" stop-color="#a94f2c"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="360" fill="url(#sky)"/>
+
+  <!-- moon and stars -->
+  <circle cx="114" cy="96" r="98" fill="url(#moonGlow)"/>
+  <circle cx="114" cy="96" r="42" fill="#f6e9c9"/>
+  <circle cx="101" cy="84" r="8" fill="#e8d5ad" opacity=".55"/>
+  <circle cx="126" cy="106" r="5" fill="#e8d5ad" opacity=".5"/>
+  <circle cx="124" cy="79" r="3.4" fill="#e8d5ad" opacity=".45"/>
+  <g fill="#f2e4c2" opacity=".75">
+    <circle cx="63" cy="52" r="1.7"/>
+    <circle cx="182" cy="46" r="1.4"/>
+    <circle cx="244" cy="88" r="1.6"/>
+    <circle cx="286" cy="42" r="1.2"/>
+    <circle cx="332" cy="74" r="1.4"/>
+    <circle cx="208" cy="128" r="1.1"/>
+  </g>
+  <g fill="none" stroke="#e9dcc0" stroke-width="1.2" opacity=".28" stroke-linecap="round">
+    <path d="M44 126c18-7 32-7 48-1"/>
+    <path d="M176 96c22-8 44-8 66-2"/>
+    <path d="M258 122c16-5 30-5 44 0"/>
+  </g>
+
+  <!-- layered hills -->
+  <path d="M0 232C66 206 122 224 184 214 246 204 298 220 352 210 404 200 446 218 480 212V360H0Z" fill="#607772" opacity=".82"/>
+  <path d="M0 262C78 238 150 258 224 250 300 242 360 262 480 246V360H0Z" fill="#405a57"/>
+  <path d="M0 302C92 282 174 302 262 293 344 285 414 300 480 288V360H0Z" fill="#293f3e"/>
+  <g fill="none" stroke="#1c2d2c" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M42 318c8-5 14-11 18-19M52 320c5-3 10-8 13-14M70 322c8-5 16-8 24-8"/>
+    <path d="M388 334c8-4 16-9 22-16M402 336c6-2 12-6 16-12"/>
+    <path d="M170 336c5-4 10-6 16-7"/>
+  </g>
+
+  <!-- persimmon branch -->
+  <g fill="none" stroke="#211c19" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M486 24C448 42 420 64 388 88 366 104 342 116 316 120"/>
+    <path d="M428 58C422 88 418 108 415 132"/>
+    <path d="M386 90C386 112 382 132 376 152"/>
+    <path d="M450 42C458 68 462 90 461 112"/>
+    <path d="M328 116C320 130 316 142 318 154"/>
+  </g>
+  <g fill="#6f8467" stroke="#1f1b18" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M436 92c-14-10-28-8-38 1 12 10 27 10 38-1Z"/>
+    <path d="M420 74c4-16 16-26 30-28-1 15-11 26-30 28Z"/>
+    <path d="M404 103c-7-13-20-18-33-14 5 13 18 20 33 14Z"/>
+    <path d="M365 107c8-12 8-25 1-36-9 10-11 24-1 36Z"/>
+    <path d="M348 130c-13-6-26-3-34 6 12 8 25 6 34-6Z"/>
+    <path d="M310 126c-9-10-21-12-32-6 8 10 20 13 32 6Z"/>
+    <path d="M456 86c11-10 25-13 37-8-8 12-22 16-37 8Z"/>
+    <path d="M470 104c9-8 18-10 27-7-5 10-15 14-27 7Z" opacity=".85"/>
+  </g>
+  <g stroke="#1f1b18" stroke-width="2">
+    <circle cx="415" cy="140" r="18" fill="url(#fruit)"/>
+    <circle cx="376" cy="157" r="15.5" fill="url(#fruit)"/>
+    <circle cx="461" cy="122" r="15" fill="url(#fruit)"/>
+  </g>
+  <g fill="#5c6c4d" stroke="#1f1b18" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M406 127c4-7 12-8 18-4-3 5-9 7-15 6 4 4 9 5 14 3-4 7-12 8-18 4-3 4-8 5-13 3 4-6 9-8 14-7Z"/>
+    <path d="M369 145c3-6 10-7 15-4-3 5-8 6-13 5 3 4 8 4 12 2-4 6-11 7-15 4-3 3-7 4-11 2 3-5 7-7 12-6Z"/>
+    <path d="M455 111c3-5 10-6 14-3-2 4-7 6-12 5 3 3 7 4 11 2-3 5-10 6-14 3-3 3-6 4-10 2 3-4 7-6 11-5Z"/>
+  </g>
+  <g fill="#f3c99d" opacity=".65">
+    <ellipse cx="409" cy="133" rx="4.2" ry="6" transform="rotate(-25 409 133)"/>
+    <ellipse cx="371" cy="151" rx="3.4" ry="5" transform="rotate(-25 371 151)"/>
+    <ellipse cx="456" cy="117" rx="3.2" ry="4.6" transform="rotate(-25 456 117)"/>
+  </g>
+
+  <!-- stone seat -->
+  <path d="M196 326C206 306 262 297 320 302 360 305 392 312 396 326 350 338 246 339 196 326Z" fill="#2d3d3b" stroke="#172120" stroke-width="2.4"/>
+  <path d="M214 316C244 305 318 303 360 311" fill="none" stroke="#586c66" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="294" cy="329" rx="118" ry="14" fill="#131d1d" opacity=".45"/>
+
+  <!-- rabbit -->
+  <g stroke="#292522" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <circle cx="358" cy="284" r="17" fill="#fbf3e3" stroke-width="3"/>
+    <path d="M350 282c4-5 10-6 15-3M352 291c4 3 9 3 13 0" fill="none" stroke-width="1.8" opacity=".5"/>
+    <!-- body -->
+    <path d="M245 297C246 267 270 240 305 235 340 230 367 250 368 279 369 302 348 315 309 316 275 316 246 312 245 297Z" fill="#f4ead6" stroke-width="3.4"/>
+    <!-- ears -->
+    <path d="M233 207C215 178 203 141 213 128 226 116 244 151 253 195Z" fill="#f4ead6" stroke-width="3.2"/>
+    <path d="M231 194C220 169 214 147 220 139 228 133 237 158 242 186Z" fill="#dba99a" stroke="none" opacity=".9"/>
+    <path d="M252 203C248 167 249 126 263 120 277 116 280 156 274 199Z" fill="#f4ead6" stroke-width="3.2"/>
+    <path d="M258 192C255 164 258 138 265 134 272 134 270 164 268 189Z" fill="#dba99a" stroke="none" opacity=".9"/>
+    <!-- head -->
+    <ellipse cx="248" cy="231" rx="34" ry="31" fill="#f4ead6" stroke-width="3.4"/>
+    <!-- cheek -->
+    <ellipse cx="219" cy="243" rx="8.5" ry="5.5" fill="#e7a98f" stroke="none" opacity=".55"/>
+    <ellipse cx="264" cy="246" rx="7" ry="4.8" fill="#e7a98f" stroke="none" opacity=".4"/>
+    <!-- eye -->
+    <path d="M228 229c4 5 10 5 14 0" fill="none" stroke-width="3"/>
+    <!-- nose and mouth -->
+    <path d="M213 239c3-2 7-2 9 0-1 3-3 5-5 5-2 0-3-2-4-5Z" fill="#b84c38" stroke="none"/>
+    <path d="M218 244c0 5-6 7-10 4M218 244c1 5 7 7 11 3" fill="none" stroke-width="2"/>
+    <!-- whiskers -->
+    <g fill="none" stroke-width="1.5" opacity=".55">
+      <path d="M207 239 184 232"/>
+      <path d="M206 244 182 245"/>
+      <path d="M226 241 248 236"/>
+    </g>
+    <!-- scarf -->
+    <path d="M226 259C243 269 266 267 283 252 289 258 289 265 283 271 266 283 239 282 223 270Z" fill="#b5452f" stroke-width="2.6"/>
+    <path d="M232 270C214 278 197 291 183 288 190 276 207 262 228 260Z" fill="#a43d2c" stroke-width="2.4"/>
+    <path d="M228 263c4 4 8 6 13 7M224 270c3 3 7 5 11 6" fill="none" stroke="#e8b99d" stroke-width="1.4" opacity=".55"/>
+    <!-- paws -->
+    <ellipse cx="252" cy="307" rx="18" ry="8.5" fill="#f4ead6" stroke-width="2.8"/>
+    <ellipse cx="323" cy="311" rx="22" ry="9" fill="#f4ead6" stroke-width="2.8"/>
+    <path d="M308 308v7M316 307v8M324 307v8M246 307v6M252 307v7" fill="none" stroke-width="1.5" opacity=".55"/>
+  </g>
+
+  <!-- little moss tufts on the stone -->
+  <g fill="none" stroke="#6f8467" stroke-width="2" stroke-linecap="round" opacity=".8">
+    <path d="M218 322c3-6 6-9 10-11M226 323c1-5 3-9 6-12M356 323c3-5 7-8 12-9M364 324c1-4 3-7 6-10"/>
+  </g>
+
+  <!-- seal -->
+  <g transform="rotate(-4 434 323)">
+    <rect x="414" y="303" width="40" height="40" rx="5" fill="#b3452f"/>
+    <rect x="418" y="307" width="32" height="32" rx="3" fill="none" stroke="#f6e6cd" stroke-width="1.5" opacity=".8"/>
+    <text x="434" y="330" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','STSong',serif" font-size="23" font-weight="700" fill="#f8ecd5">約</text>
+  </g>
+
+  <rect width="480" height="360" filter="url(#grain)" opacity=".12"/>
+  <rect width="480" height="360" fill="url(#vignette)"/>
+</svg>
